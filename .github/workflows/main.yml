@@ -1,0 +1,36 @@
+name: Run Unit Tests - Lab5
+
+on:
+  push:
+    branches: [ lab5 ]
+  pull_request:
+    branches: [ main, lab5 ]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10"]
+    
+    runs-on: ${{ matrix.os }}
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Display environment info
+      run: |
+        python --version
+        echo "Running on ${{ matrix.os }}"
+    
+    - name: Run unit tests
+      run: python -m unittest discover -s tests -v
+    
+    - name: Test summary
+      run: echo "All tests completed successfully on ${{ matrix.os }}"
